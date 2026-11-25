@@ -328,6 +328,7 @@ describe('generateCode', () => {
 			const code = _generateCode(osLinux, methodScript, maps, undefined, undefined, variant);
 			expect(code).toContain(`curl -C - -fLo "${variant.name}.br.tar.gz"`);
 			expect(code).toContain(`--static "${variant.name}.br.tar.gz"`);
+			expect(code).toContain('--immutable "assets/lib/*@*/**"');
 		});
 		it.each(downloadable)('wires FRONTEND=$key into docker_nginx', (variant) => {
 			const code = _generateCode(osLinux, methodDockerNginx, maps, coverageBbox, bbox, variant);
@@ -338,6 +339,7 @@ describe('generateCode', () => {
 			const code = _generateCode(osLinux, methodScript, maps, undefined, undefined, none);
 			expect(code).not.toContain('Downloading frontend');
 			expect(code).not.toContain('--static');
+			expect(code).not.toContain('--immutable');
 		});
 	});
 
@@ -518,6 +520,7 @@ describe('generateCode', () => {
 					'versatiles serve \\',
 					'  --port 8080 \\',
 					'  --static "frontend.br.tar.gz" \\',
+					'  --immutable "assets/lib/*@*/**" \\',
 					'  "osm-vector.versatiles" \\',
 					'  "satellite-raster.versatiles" \\',
 					'  "elevation-raster.versatiles" \\',
@@ -534,6 +537,7 @@ describe('generateCode', () => {
 					'versatiles.exe serve `',
 					'  --port 8080 `',
 					'  --static "frontend.br.tar.gz" `',
+					'  --immutable "assets/lib/*@*/**" `',
 					'  "osm-vector.versatiles" `',
 					'  "satellite-raster.versatiles" `',
 					'  "elevation-raster.versatiles" `',
@@ -566,7 +570,7 @@ describe('generateCode', () => {
 				if (method.key === 'docker_nginx') continue;
 				const code = generateCode({ ...state, os, method })!;
 				expect(code).toMatch(
-					/ serve (--port \d+ )?--static "frontend\.br\.tar\.gz" "osm-vector\.versatiles"/
+					/ serve (--port \d+ )?--static "frontend\.br\.tar\.gz" --immutable "assets\/lib\/\*@\*\/\*\*" "osm-vector\.versatiles"/
 				);
 				// …and not its alias `server` (headings may use the word)
 				expect(code).not.toMatch(/^(?!echo ).* server /m);

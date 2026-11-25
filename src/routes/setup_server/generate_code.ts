@@ -288,7 +288,12 @@ export function generateCode(state: SetupState): string | undefined {
 	// part of its own, so a long list is wrapped over several lines.
 	function serverArgs(): string[] {
 		const args: string[] = [];
-		if (frontend?.name) args.push(`--static "${frontend.name}.br.tar.gz"`);
+		if (frontend?.name) {
+			args.push(`--static "${frontend.name}.br.tar.gz"`);
+			// Browsers may keep the frontend's versioned libraries for a year; all
+			// other files are revalidated, so an updated frontend shows at once.
+			args.push('--immutable "assets/lib/*@*/**"');
+		}
 		args.push(...maps.map((map) => `"${map.key}.versatiles"`));
 		return args;
 	}
