@@ -19,10 +19,10 @@
 			<line x1="10" y1="16" x2="18" y2="16" />
 		</svg>
 		<span class="title">Server Setup Guide</span>
-		<span class="description"
-			>Step-by-step instructions to install and run a VersaTiles map server with map data and
-			frontend.</span
-		>
+		<span class="description">
+			Step-by-step instructions to install and run a VersaTiles map server with map data and
+			frontend.
+		</span>
 	</a>
 
 	<a class="tool" href={resolve('/bounding_box')}>
@@ -35,9 +35,9 @@
 			<path d="M12 13v4" />
 		</svg>
 		<span class="title">Bounding Box Picker</span>
-		<span class="description"
-			>Select a geographic region on the map and copy its bounding box coordinates.</span
-		>
+		<span class="description">
+			Select a geographic region on the map and copy its bounding box coordinates.
+		</span>
 	</a>
 
 	<a
@@ -52,9 +52,9 @@
 			<path d="M2 12l10 5 10-5" />
 		</svg>
 		<span class="title">Map Style Editor</span>
-		<span class="description"
-			>Build, preview and export a custom map style for your VersaTiles server.</span
-		>
+		<span class="description">
+			Build, preview and export a custom map style for your VersaTiles server.
+		</span>
 	</a>
 
 	<a
@@ -69,10 +69,10 @@
 			<path d="M3 21h18" />
 		</svg>
 		<span class="title">Map Editor</span>
-		<span class="description"
-			>Draw and style markers, lines and areas on a map, then share it as a link or embed it in a
-			website.</span
-		>
+		<span class="description">
+			Draw and style markers, lines and areas on a map, then share it as a link or embed it in a
+			website.
+		</span>
 	</a>
 </div>
 

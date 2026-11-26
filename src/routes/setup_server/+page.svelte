@@ -276,8 +276,10 @@
 			For an overview of all frontends and their contents, see the <a
 				href="https://github.com/versatiles-org/versatiles-frontend/releases/latest/"
 				target="_blank"
-				rel="noopener noreferrer">latest release</a
-			>.
+				rel="noopener noreferrer"
+			>
+				latest release
+			</a>.
 		</p>
 	{/if}
 </section>
