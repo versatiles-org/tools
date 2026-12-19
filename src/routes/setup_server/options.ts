@@ -76,22 +76,27 @@ export type OptionMap = Option & {
 	// with one of these maps. The note explains this when none of them is selected.
 	drawnWith?: { maps: KeyMap[]; note: string };
 };
+// The thumbnails are rendered by `npm run build:thumbnails`.
 export const optionsMap: OptionMap[] = [
 	{
 		key: 'osm-vector',
 		label: 'OpenStreetMap',
-		hint: 'Recommended — the map with streets, buildings, and labels',
+		hint: 'The map with streets, buildings, and labels',
+		image: 'images/maps/osm-vector.jpg',
+		recommended: true,
 		selected: true
 	},
 	{
 		key: 'satellite-raster',
 		label: 'Satellite imagery',
-		hint: 'Satellite and aerial imagery, with labels if OpenStreetMap is selected too'
+		hint: 'Satellite and aerial imagery, with labels if OpenStreetMap is selected too',
+		image: 'images/maps/satellite-raster.jpg'
 	},
 	{
 		key: 'elevation-raster',
 		label: 'Elevation',
 		hint: 'Adds hillshading and 3D terrain to OpenStreetMap or satellite imagery',
+		image: 'images/maps/elevation-raster.jpg',
 		drawnWith: {
 			maps: ['osm-vector', 'satellite-raster'],
 			note: 'Elevation is only drawn on OpenStreetMap or satellite imagery, so select one of them too.'
@@ -102,6 +107,7 @@ export const optionsMap: OptionMap[] = [
 		key: 'landcover-vector',
 		label: 'Land cover',
 		hint: 'Adds forests, farmland, and other land cover to OpenStreetMap',
+		image: 'images/maps/landcover-vector.jpg',
 		drawnWith: {
 			maps: ['osm-vector'],
 			note: 'Land cover is only drawn under OpenStreetMap, so select it too.'

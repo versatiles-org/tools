@@ -202,6 +202,15 @@
 		{#each undrawnMapNotes(selection.maps) as note (note)}
 			<p class="hint warning">{note}</p>
 		{/each}
+		<p class="hint">
+			Previews: © OpenStreetMap contributors and other <a
+				href="https://versatiles.org/sources/"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				VersaTiles sources
+			</a>.
+		</p>
 	{/if}
 
 	{#if selection.os && selection.method && selection.maps.length > 0}

@@ -81,6 +81,29 @@ test.describe('setup_server', () => {
 		await expect(page.locator('code').first()).toContainText('docker run');
 	});
 
+	test('shows a thumbnail for every map and recommends OpenStreetMap', async ({ page }) => {
+		await page.goto('/setup_server');
+		await page.waitForLoadState('networkidle');
+
+		await page.locator('button', { hasText: 'Linux' }).click();
+		await page.locator('button', { hasText: 'Install script' }).click();
+
+		const images = page.locator('.option-list img');
+		await expect(images).toHaveCount(4);
+		for (const image of await images.all()) {
+			await expect(image).not.toHaveJSProperty('naturalWidth', 0);
+		}
+
+		const badge = page.getByText('Recommended', { exact: true });
+		await expect(badge).toHaveCount(1);
+
+		// A click on the thumbnail toggles the map, and the badge stays
+		const osm = page.locator('button', { hasText: 'OpenStreetMap' });
+		await images.first().click();
+		await expect(osm).toHaveAttribute('aria-pressed', 'false');
+		await expect(badge).toBeVisible();
+	});
+
 	test('notes a map that would not be drawn without OpenStreetMap', async ({ page }) => {
 		await page.goto('/setup_server');
 		await page.waitForLoadState('networkidle');

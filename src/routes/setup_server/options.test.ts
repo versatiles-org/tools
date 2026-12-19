@@ -46,7 +46,18 @@ describe('optionsMaps', () => {
 	});
 });
 
+describe('map thumbnails', () => {
+	// The type of `image` ensures that the file exists.
+	it.each(optionsMap)('$key has its own image', ({ key, image }) => {
+		expect(image).toBe(`images/maps/${key}.jpg`);
+	});
+});
+
 describe('defaultMaps', () => {
+	it('should recommend only OpenStreetMap', () => {
+		const recommended = optionsMap.filter((map) => map.recommended);
+		expect(recommended.map((map) => map.key)).toEqual(['osm-vector']);
+	});
 	it('should preselect OpenStreetMap', () => {
 		expect(defaultMaps.map((map) => map.key)).toEqual(['osm-vector']);
 	});

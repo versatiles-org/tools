@@ -33,6 +33,7 @@ The following NPM scripts are available:
 | **`build`**        | **Updates the page template and builds the Svelte app.**                                       |
 | `build:html`       | Regenerates `src/app.html` from the page template of [versatiles.org](https://versatiles.org). |
 | `build:svelte`     | Synchronizes SvelteKit and builds the static site into `build/`.                               |
+| `build:thumbnails` | Renders the map thumbnails of the setup server tool into `static/images/maps/`.                |
 | **`preview`**      | **Serves the built site locally for previewing the production build.**                         |
 | **`check`**        | **Formats code, checks types, lints, and runs unit and end-to-end tests.**                     |
 | `check:svelte`     | Runs type checking for the app, the scripts and the tests.                                     |
@@ -66,6 +67,7 @@ VersaTiles server. It is implemented in
 - The current selection is stored in the URL hash by [hash.ts](./src/routes/setup_server/hash.ts), which is what the "copy link" button shares.
 - Domain, email address and port can be filled in above the generated code. They are validated in [server_settings.ts](./src/routes/setup_server/server_settings.ts) and are not part of the shared link.
 - The tool uses [components/FormOptionGroup.svelte](./src/routes/setup_server/components/FormOptionGroup.svelte) to render the button groups.
+- The thumbnails of the map options are rendered from tiles.versatiles.org by `npm run build:thumbnails`. They are committed and not part of a build, so run it again when the map style changes noticeably.
 - Download sizes are estimated by [components/SizeEstimate.svelte](./src/routes/setup_server/components/SizeEstimate.svelte) and [components/size_estimate.ts](./src/routes/setup_server/components/size_estimate.ts) from the size indices that [download.versatiles.org](https://download.versatiles.org) publishes next to each map, such as `osm.versatiles.index.json`. An index is a quadtree of average tile sizes per zoom level.
 
 ### Bounding Box Tool

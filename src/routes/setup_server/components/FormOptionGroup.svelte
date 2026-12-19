@@ -1,9 +1,15 @@
 <script lang="ts" module>
+	import { asset } from '$app/paths';
+
 	export type Option = {
 		key: string;
 		label: string;
 		hint: string;
 		selected?: boolean;
+		// Shown with a badge, whether or not the option is selected
+		recommended?: boolean;
+		// A thumbnail from the folder `static`
+		image?: Parameters<typeof asset>[0];
 	};
 </script>
 
@@ -85,15 +91,23 @@
 
 <div class="option-list">
 	{#each options as option (option.key)}
-		<label class:selected={selection.has(option.key)}>
-			<button
-				class:selected={selection.has(option.key)}
-				onclick={() => handleClick(option)}
-				aria-pressed={selection.has(option.key)}
-			>
-				{#if _lockedAllow}<span class="checkbox">{selection.has(option.key) ? '☑' : '☐'}</span>{/if}
-				{option.label}
-			</button>
+		<label class:selected={selection.has(option.key)} class:with-image={option.image}>
+			{#if option.image}
+				<img src={asset(option.image)} alt="" width="120" height="80" />
+			{/if}
+			<span class="choice">
+				<button
+					class:selected={selection.has(option.key)}
+					onclick={() => handleClick(option)}
+					aria-pressed={selection.has(option.key)}
+				>
+					{#if _lockedAllow}<span class="checkbox">
+							{selection.has(option.key) ? '☑' : '☐'}
+						</span>{/if}
+					{option.label}
+				</button>
+				{#if option.recommended}<span class="badge">Recommended</span>{/if}
+			</span>
 			<span class="hint">{option.hint}</span>
 		</label>
 	{/each}
@@ -120,12 +134,59 @@
 		text-align: left;
 	}
 
+	.choice {
+		display: grid;
+	}
+
+	.option-list:has(.with-image) {
+		row-gap: 1rem;
+	}
+
+	/* The thumbnail on the left, the button above the hint on the right. The
+	   outer rows share the remaining height, which centers the button and the
+	   hint next to the thumbnail. */
+	.with-image {
+		grid-template-rows: 1fr auto auto 1fr;
+		row-gap: 0;
+	}
+
+	.with-image img {
+		grid-row: 1 / -1;
+		border-radius: 0.5em;
+		outline: 1px solid var(--button-border-color);
+	}
+
+	.with-image.selected img {
+		outline: 2px solid var(--button-selected-bg-color);
+	}
+
+	.with-image .choice {
+		grid-row: 2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.75rem;
+	}
+
+	.with-image .hint {
+		grid-row: 3;
+		margin-top: 0.4rem;
+	}
+
+	.badge {
+		padding: 0.15em 0.6em;
+		border-radius: 1em;
+		background: #1a7f37;
+		color: #fff;
+		font-size: 0.75em;
+	}
+
 	label:not(.selected):hover button {
 		border-color: var(--button-hover-border-color);
 	}
 
 	label:not(.selected):hover .hint {
-		opacity: 0.7;
+		opacity: 0.85;
 	}
 
 	label.selected .hint {
@@ -139,6 +200,6 @@
 	.hint {
 		color: var(--button-color);
 		font-size: 0.9em;
-		opacity: 0.3;
+		opacity: 0.65;
 	}
 </style>
