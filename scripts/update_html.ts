@@ -14,32 +14,14 @@ if (!response.ok) {
 
 const page = new Page(await response.text());
 
-// Same-page anchors (e.g. the skip link) must stay relative: `setBaseUrl` would
-// turn them into links to the tools home page, away from the current page.
-const fragmentLinks = page.$('[href^="#"]').toArray();
-const fragments = fragmentLinks.map((element) => page.$(element).attr('href')!);
-
 page.setBaseUrl('https://versatiles.org/tools/');
-fragmentLinks.forEach((element, i) => page.$(element).attr('href', fragments[i]));
 
 // Title, description, canonical URL and social tags are set per page (see
 // PageMeta.svelte). Keeping the template's copies would duplicate them, and
 // crawlers use the first.
-page
-	.$(
-		[
-			'title',
-			'link[rel="canonical"]',
-			'meta[name="description"]',
-			'meta[name="image"]',
-			'meta[property^="og:"]',
-			'meta[name^="twitter:"]'
-		].join(', ')
-	)
-	.remove();
+page.removeMetadata();
 
-page.addHead('%sveltekit.head%').setContent('%sveltekit.body%');
-page.$('main').removeClass('markdown-body');
+page.addHead('%sveltekit.head%').setContent('%sveltekit.body%').removeMainClass('markdown-body');
 
 writeFileSync(
 	'src/app.html',

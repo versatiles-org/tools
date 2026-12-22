@@ -43,7 +43,7 @@
 		"@versatiles/release-tool": "^2.24.0",
 		"@versatiles/svelte": "^4.0.4",
 		"@vitest/coverage-v8": "^5.1.2",
-		"cheerio_cms": "^1.1.1",
+		"cheerio_cms": "^2.0.0",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
